@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore our comprehensive range of beauty and wellness services including hair styling, spa treatments, nail care, and more at Serenity Spa & Salon in Nairobi.">
+    <title>Our Services - Serenity Spa & Salon</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        .services-hero {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, var(--bg-light) 0%, #EDE7DF 100%);
+            text-align: center;
+        }
+        
+        .services-hero h1 {
+            margin-bottom: 1rem;
+        }
+        
+        .service-category {
+            padding: 4rem 0;
+        }
+        
+        .service-category:nth-child(even) {
+            background: var(--bg-white);
+        }
+        
+        .service-category:nth-child(odd) {
+            background: var(--bg-light);
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            filter: grayscale(30%);
+        }
+        
+        .category-info h2 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .category-info p {
+            color: var(--text-medium);
+        }
+        
+        .service-list {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        .service-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--bg-white);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary);
+            transition: all var(--transition-medium);
+        }
+        
+        .service-category:nth-child(even) .service-item {
+            background: var(--bg-light);
+        }
+        
+        .service-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+        
+        .service-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .service-details p {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+        }
+        
+        .service-duration {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+        
+        .service-pricing {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .service-price {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .service-price-from {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+        
+        .packages-section {
+            padding: 4rem 0;
+            background: var(--primary);
+            color: var(--text-white);
+        }
+        
+        .packages-section .section-title,
+        .packages-section .section-subtitle {
+            color: var(--text-white);
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .package-card {
+            background: var(--bg-white);
+            color: var(--text-dark);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .package-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--secondary);
+            color: var(--text-white);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .package-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .package-price {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .package-price span {
+            font-size: 1.5rem;
+        }
+        
+        .package-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+        
+        .package-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .package-features li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .service-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .service-pricing {
+                align-items: center;
+            }
+            
+            .category-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">✦</span>
+                    <span class="logo-text">Serenity</span>
+                </a>
+                
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="book.html" class="btn-primary">Book Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="services-hero">
+        <div class="container">
+            <h1>Our Services</h1>
+            <p class="hero-subtitle">Comprehensive beauty and wellness treatments tailored to your needs</p>
+        </div>
+    </section>
+
+    <!-- Hair Services -->
+    <section class="service-category" id="hair">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-icon">💇</div>
+                <div class="category-info">
+                    <h2>Hair Styling & Care</h2>
+                    <p>Expert cuts, color, and treatments from certified stylists</p>
+                </div>
+            </div>
+            
+            <div class="service-list">
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Women's Haircut & Style</h3>
+                        <p>Consultation, wash, precision cut, and blow-dry styling</p>
+                        <div class="service-duration">⏱ 60-90 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 2,500</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Men's Haircut & Grooming</h3>
+                        <p>Precision cut, beard trim, and styling</p>
+                        <div class="service-duration">⏱ 45 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 1,500</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Full Hair Color</h3>
+                        <p>Complete color application with professional products</p>
+                        <div class="service-duration">⏱ 2-3 hours</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price-from">From</div>
+                        <div class="service-price">KSh 5,000</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Highlights & Balayage</h3>
+                        <p>Hand-painted highlights for natural-looking dimension</p>
+                        <div class="service-duration">⏱ 3-4 hours</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price-from">From</div>
+                        <div class="service-price">KSh 7,000</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Keratin Treatment</h3>
+                        <p>Smoothing treatment to reduce frizz and add shine</p>
+                        <div class="service-duration">⏱ 3-4 hours</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 8,500</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Braids & Protective Styles</h3>
+                        <p>Box braids, cornrows, twists, and more</p>
+                        <div class="service-duration">⏱ 3-6 hours</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price-from">From</div>
+                        <div class="service-price">KSh 3,500</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spa Services -->
+    <section class="service-category" id="spa">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-icon">🧘</div>
+                <div class="category-info">
+                    <h2>Spa & Massage Therapy</h2>
+                    <p>Relaxation and rejuvenation for body and mind</p>
+                </div>
+            </div>
+            
+            <div class="service-list">
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Swedish Massage</h3>
+                        <p>Full-body relaxation massage with aromatic oils</p>
+                        <div class="service-duration">⏱ 60 or 90 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 4,000</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Deep Tissue Massage</h3>
+                        <p>Therapeutic massage targeting muscle tension</p>
+                        <div class="service-duration">⏱ 60 or 90 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 5,000</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Hot Stone Massage</h3>
+                        <p>Heated stones to melt away tension and stress</p>
+                        <div class="service-duration">⏱ 90 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 6,500</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Signature Facial</h3>
+                        <p>Customized facial treatment for all skin types</p>
+                        <div class="service-duration">⏱ 60 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 4,500</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Anti-Aging Facial</h3>
+                        <p>Advanced treatment to reduce fine lines and wrinkles</p>
+                        <div class="service-duration">⏱ 75 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 6,000</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Body Scrub & Wrap</h3>
+                        <p>Exfoliation and nourishing body treatment</p>
+                        <div class="service-duration">⏱ 90 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 5,500</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nail Services -->
+    <section class="service-category" id="nails">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-icon">💅</div>
+                <div class="category-info">
+                    <h2>Nail Care & Art</h2>
+                    <p>Professional manicures, pedicures, and nail design</p>
+                </div>
+            </div>
+            
+            <div class="service-list">
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Classic Manicure</h3>
+                        <p>Shape, cuticle care, polish, and hand massage</p>
+                        <div class="service-duration">⏱ 45 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 1,500</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Gel Manicure</h3>
+                        <p>Long-lasting gel polish application</p>
+                        <div class="service-duration">⏱ 60 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 2,500</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Acrylic Nails</h3>
+                        <p>Full set of acrylic extensions with design</p>
+                        <div class="service-duration">⏱ 90-120 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 3,500</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Spa Pedicure</h3>
+                        <p>Luxury foot treatment with scrub and massage</p>
+                        <div class="service-duration">⏱ 60 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 2,000</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Nail Art Design</h3>
+                        <p>Custom nail art and embellishments</p>
+                        <div class="service-duration">⏱ Add-on service</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price-from">From</div>
+                        <div class="service-price">KSh 500</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beauty Services -->
+    <section class="service-category" id="beauty">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-icon">✨</div>
+                <div class="category-info">
+                    <h2>Beauty & Aesthetics</h2>
+                    <p>Makeup, waxing, and specialized beauty treatments</p>
+                </div>
+            </div>
+            
+            <div class="service-list">
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Bridal Makeup</h3>
+                        <p>Complete bridal makeup with trial session</p>
+                        <div class="service-duration">⏱ 2 hours</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 8,000</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Special Event Makeup</h3>
+                        <p>Professional makeup for any occasion</p>
+                        <div class="service-duration">⏱ 60 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 3,500</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Eyebrow Shaping & Tint</h3>
+                        <p>Professional brow shaping and tinting</p>
+                        <div class="service-duration">⏱ 30 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 1,200</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Eyelash Extensions</h3>
+                        <p>Natural or dramatic lash extensions</p>
+                        <div class="service-duration">⏱ 90-120 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 4,500</div>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-details">
+                        <h3>Full Body Waxing</h3>
+                        <p>Complete body hair removal with quality wax</p>
+                        <div class="service-duration">⏱ 90 minutes</div>
+                    </div>
+                    <div class="service-pricing">
+                        <div class="service-price">KSh 5,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages -->
+    <section class="packages-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Wellness Packages</h2>
+                <p class="section-subtitle">Complete experiences at exceptional value</p>
+            </div>
+            
+            <div class="packages-grid">
+                <div class="package-card">
+                    <h3>Refresh</h3>
+                    <div class="package-price">KSh 6,500<span>/session</span></div>
+                    <p>Perfect for a quick rejuvenation</p>
+                    <ul class="package-features">
+                        <li>Express Facial (30 min)</li>
+                        <li>Scalp Massage</li>
+                        <li>Classic Manicure</li>
+                        <li>Refreshments Included</li>
+                    </ul>
+                    <a href="book.html" class="btn btn-primary" style="width: 100%;">Book Now</a>
+                </div>
+                
+                <div class="package-card">
+                    <span class="package-badge">Most Popular</span>
+                    <h3>Rejuvenate</h3>
+                    <div class="package-price">KSh 12,000<span>/session</span></div>
+                    <p>Our signature wellness experience</p>
+                    <ul class="package-features">
+                        <li>Swedish Massage (60 min)</li>
+                        <li>Signature Facial</li>
+                        <li>Gel Manicure</li>
+                        <li>Spa Pedicure</li>
+                        <li>Light Lunch Included</li>
+                    </ul>
+                    <a href="book.html" class="btn btn-primary" style="width: 100%;">Book Now</a>
+                </div>
+                
+                <div class="package-card">
+                    <h3>Royal Treatment</h3>
+                    <div class="package-price">KSh 22,000<span>/session</span></div>
+                    <p>The ultimate luxury experience</p>
+                    <ul class="package-features">
+                        <li>Hot Stone Massage (90 min)</li>
+                        <li>Anti-Aging Facial</li>
+                        <li>Body Scrub & Wrap</li>
+                        <li>Acrylic Nails with Art</li>
+                        <li>Spa Pedicure</li>
+                        <li>Champagne & Gourmet Meal</li>
+                    </ul>
+                    <a href="book.html" class="btn btn-primary" style="width: 100%;">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Book Your Service?</h2>
+                <p>Experience the difference that expert care makes. Schedule your appointment today.</p>
+                <a href="book.html" class="btn btn-large btn-primary">Book Your Appointment</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Serenity Spa & Salon</h3>
+                    <p>Your sanctuary for beauty, wellness, and relaxation in the heart of Nairobi.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+                        <a href="#" aria-label="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                        <a href="#" aria-label="Twitter"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="book.html">Book Now</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#hair">Hair Styling</a></li>
+                        <li><a href="services.html#spa">Spa Treatments</a></li>
+                        <li><a href="services.html#nails">Nail Care</a></li>
+                        <li><a href="services.html#beauty">Beauty Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li>📍 123 Westlands Avenue, Nairobi</li>
+                        <li>📞 +254 700 123 456</li>
+                        <li>✉️ info@serenityspa.ke</li>
+                        <li>⏰ Mon-Sat: 9AM-7PM<br>Sunday: 10AM-5PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Serenity Spa & Salon. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+
